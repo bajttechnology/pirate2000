@@ -185,6 +185,10 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
 
 @media(max-width:900px){.plat{grid-template-columns:1fr;gap:28px}.hero{grid-template-columns:1fr;gap:44px;padding-bottom:60px}.f,.f.w3,.f.w4{grid-column:span 6}.steps{grid-template-columns:1fr}nav .links a:not(.btn){display:none}section{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+::selection {
+      background-color: var(--accent);
+      color: var(--ink);
+    }
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -199,13 +203,13 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
     <h1><span class="w" style="--i:0">Paste</span> <span class="w" style="--i:1">a</span> <span class="w" style="--i:2">link.</span> <em class="w" style="--i:3">Get</em> <span class="w" style="--i:4">the</span> <span class="w" style="--i:5">video.</span></h1>
     <p class="lead">Pirate2000 downloads video or music from a link in one click. One small Windows app, no installer, no account.</p>
     <a class="btn big dl-link" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-6-5l6 6 6-6M5 21h14"/></svg>Download for Windows</a>
-    <p class="meta"><span class="pill">v0.7</span>&nbsp; Windows 10/11 · a single EXE</p>
+    <p class="meta"><span class="pill">0.8</span>&nbsp; Windows 10/11 · a single EXE</p>
   </div>
   <div>
     <div class="win" aria-label="Interactive demo of the Pirate2000 window">
-      <div class="bar"><span class="t"><img class="ico" alt="">Pirate2000 0.7</span><span><i></i><i></i><i></i></span></div>
+      <div class="bar"><span class="t"><img class="ico" alt="">Pirate2000 0.8</span><span><i></i><i></i><i></i></span></div>
       <div class="app">
-        <h3>Pirate2000 <span class="pill">v0.7</span></h3>
+        <h3>Pirate2000 <span class="pill">v0.8</span></h3>
         <p class="sub">Download video or music with a single click</p>
         <div class="card">
           <div><label for="u">Video link</label><input class="inp" id="u" type="text" placeholder="Paste the URL here…" autocomplete="off"></div>
@@ -256,9 +260,9 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
   <h2>See it in action</h2>
   <div class="tabs" id="tabs"><button class="on" data-t="0">Main window</button><button data-t="1">Downloading</button><button data-t="2">Done</button></div>
   <!-- Put your screenshots into the "screenshots" folder: main.png, downloading.png, done.png -->
-  <div class="shot on"><div class="win"><div class="bar"><span>Pirate2000 0.7</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/main.png)</div><img src="screenshots/main.png" alt="Pirate2000 main window" onerror="this.remove()"></div></div><p class="cap">Paste a link, pick a format, press Download.</p></div>
-  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.7</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/downloading.png)</div><img src="screenshots/downloading.png" alt="Download in progress" onerror="this.remove()"></div></div><p class="cap">Live progress with speed in MB/s.</p></div>
-  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.7</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/done.png)</div><img src="screenshots/done.png" alt="Download finished" onerror="this.remove()"></div></div><p class="cap">Done – and it tells you exactly where the file is.</p></div>
+  <div class="shot on"><div class="win"><div class="bar"><span>Pirate2000 0.8</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/main.png)</div><img src="screenshots/main.png" alt="Pirate2000 main window" onerror="this.remove()"></div></div><p class="cap">Paste a link, pick a format, press Download.</p></div>
+  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.8</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/downloading.png)</div><img src="screenshots/downloading.png" alt="Download in progress" onerror="this.remove()"></div></div><p class="cap">Live progress with speed in MB/s.</p></div>
+  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.8</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/done.png)</div><img src="screenshots/done.png" alt="Download finished" onerror="this.remove()"></div></div><p class="cap">Done – and it tells you exactly where the file is.</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -296,7 +300,7 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
   <div class="belt"><div class="rail" id="rail"></div></div>
   <div class="wrap">
     <h2>Ready to set sail?</h2>
-    <a class="btn big" id="dl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-6-5l6 6 6-6M5 21h14"/></svg>Download Pirate2000 v0.7</a>
+    <a class="btn big" id="dl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-6-5l6 6 6-6M5 21h14"/></svg>Download Pirate2000 v0.8</a>
     <div class="reqs"><span>Windows</span><span>Single EXE</span><span>No account</span></div>
   </div>
 </div>
