@@ -109,6 +109,12 @@ h2{font-size:clamp(34px,4.4vw,56px);font-weight:900;line-height:1.05;letter-spac
 .errbox{margin-top:16px;border-radius:18px;background:rgba(242,85,90,.08);border:1px solid rgba(242,85,90,.3);color:#ff8f93;padding:14px 18px;font-size:15px;min-height:76px;transition:opacity .15s}
 .bigfile{font-size:46px;font-weight:900;letter-spacing:-2px;line-height:1;margin-bottom:10px}
 
+.plat{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.plat ul{list-style:none}
+.plat li{display:flex;align-items:center;gap:16px;font-size:clamp(22px,2.6vw,30px);font-weight:900;padding:9px 0;border-bottom:1px solid var(--border);transition:transform .25s,color .25s}
+.plat li::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);flex:none}
+.plat li:hover{transform:translateX(10px);color:var(--accent)}
+.plat .more{margin-top:18px;color:var(--muted);font-size:16px}
 /* SHOTS */
 .tabs{display:flex;gap:8px;margin:34px 0 20px;flex-wrap:wrap}
 .tabs button{background:0;border:1px solid var(--border);color:var(--muted);border-radius:var(--pill);padding:10px 22px;font:900 15px 'Satoshi',sans-serif;cursor:pointer;transition:.2s}
@@ -133,6 +139,8 @@ summary::after{content:"+";color:var(--accent);font-size:26px;line-height:1;tran
 details[open] summary::after{transform:rotate(45deg)}
 details p{color:var(--muted);margin-top:12px;max-width:42em}
 .faq{max-width:760px;margin-top:32px}
+details ul{margin:14px 0 0 20px;color:var(--muted);max-width:42em}details li{margin:8px 0}details li b{color:var(--text)}
+.gh{display:inline-block;margin-top:18px;color:var(--accent);font-weight:900;text-decoration:none}.gh:hover{text-decoration:underline}
 
 /* FINAL */
 .final{position:relative;text-align:center;padding:0 0 100px}
@@ -172,36 +180,32 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
 .rail{display:flex;width:max-content;animation:belt 40s linear infinite}
 .belt:hover .rail{animation-play-state:paused}
 .fc{flex:none;margin-right:12px;border:1px solid var(--border);background:var(--surface);border-radius:var(--pill);padding:10px 22px;font-weight:900;font-size:15px}
-.fc.mp4{color:var(--accent)}.fc.mp3{color:var(--success)}
+.fc{color:var(--muted)}.fc:nth-child(odd){color:var(--accent)}
 @keyframes belt{to{transform:translateX(-50%)}}
 
-@media(max-width:900px){.hero{grid-template-columns:1fr;gap:44px;padding-bottom:60px}.f,.f.w3,.f.w4{grid-column:span 6}.steps{grid-template-columns:1fr}nav .links a:not(.btn){display:none}section{padding:64px 0}}
+@media(max-width:900px){.plat{grid-template-columns:1fr;gap:28px}.hero{grid-template-columns:1fr;gap:44px;padding-bottom:60px}.f,.f.w3,.f.w4{grid-column:span 6}.steps{grid-template-columns:1fr}nav .links a:not(.btn){display:none}section{padding:64px 0}}
 @media(prefers-reduced-motion:reduce){.js .rv{opacity:1!important;transform:none!important}*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-::selection {
-  background-color: var(--accent);
-  color: #000000;
-}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 <nav class="top" id="nav"><div class="wrap nv">
   <a class="logo" href="#top"><img class="ico" alt="">Pirate2000</a>
-  <div class="links"><a href="#features">Features</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a><a class="btn sm dl-link" href={DOWNLOAD_URL} download>Download</a></div>
+  <div class="links"><a href="#features">Features</a><a href="#platforms">Platforms</a><a href="#screens">Screenshots</a><a href="#faq">FAQ</a><a class="btn sm dl-link" href="#download">Download</a></div>
 </div><div class="sp" id="sp"></div></nav>
 <div class="wrap">
 <header class="hero" id="top">
   <div>
     <h1><span class="w" style="--i:0">Paste</span> <span class="w" style="--i:1">a</span> <span class="w" style="--i:2">link.</span> <em class="w" style="--i:3">Get</em> <span class="w" style="--i:4">the</span> <span class="w" style="--i:5">video.</span></h1>
     <p class="lead">Pirate2000 downloads video or music from a link in one click. One small Windows app, no installer, no account.</p>
-    <a class="btn big dl-link" href={DOWNLOAD_URL} download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-6-5l6 6 6-6M5 21h14"/></svg>Download for Windows</a>
-    <p class="meta"><span class="pill">v0.8</span>&nbsp; Windows 10/11 · a single EXE</p>
+    <a class="btn big dl-link" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-6-5l6 6 6-6M5 21h14"/></svg>Download for Windows</a>
+    <p class="meta"><span class="pill">v0.7</span>&nbsp; Windows 10/11 · a single EXE</p>
   </div>
   <div>
     <div class="win" aria-label="Interactive demo of the Pirate2000 window">
-      <div class="bar"><span class="t"><img class="ico" alt="">Pirate2000 0.8</span><span><i></i><i></i><i></i></span></div>
+      <div class="bar"><span class="t"><img class="ico" alt="">Pirate2000 0.7</span><span><i></i><i></i><i></i></span></div>
       <div class="app">
-        <h3>Pirate2000 <span class="pill">v0.8</span></h3>
+        <h3>Pirate2000 <span class="pill">v0.7</span></h3>
         <p class="sub">Download video or music with a single click</p>
         <div class="card">
           <div><label for="u">Video link</label><input class="inp" id="u" type="text" placeholder="Paste the URL here…" autocomplete="off"></div>
@@ -218,7 +222,7 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
         </div>
         <button class="btn dl" id="go" type="button">Download</button>
         <div class="prog" id="prog"><div class="ptop"><span id="st">Preparing download…</span><span id="pc">0 %</span></div><div class="track"><div class="fill" id="fl"></div></div></div>
-        <div class="foot"><span>yt-dlp inside</span><span>Open folder</span></div>
+        <div class="foot"><span>Open folder</span></div>
       </div>
     </div>
     <ol class="story" id="story"><li>Link arrives</li><li>Identified online</li><li>Downloading</li><li>Ready</li></ol>
@@ -231,10 +235,10 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
   <h2>Small app. Does one thing well.</h2>
   <p class="intro">No settings maze, no ads, no sign-up. You get a link box, three formats and a progress bar.</p>
   <div class="feat">
-    <div class="f hot w3"><div class="bigfile">1 file</div><h3>Runs as a single EXE</h3><p>ffmpeg and everything else is packed inside. Download it, double-click it, done. Nothing to install or unzip.</p></div>
+    <div class="f hot w3"><div class="bigfile">1 file</div><h3>Runs as a single EXE</h3><p>Everything the app needs is packed inside. Download it, double-click it, done. Nothing to install or unzip.</p></div>
     <div class="f w3"><h3>Three formats, no guessing</h3><p>MP4 compatible plays in any player and editor. MP4 max quality takes the highest resolution available. MP3 saves audio at 320 kbps.</p><div class="mf"><span>MP4 compatible</span><span>MP4 max</span><span>MP3</span></div></div>
     <div class="f"><h3>Whole playlists</h3><p>Flip one switch and the progress bar counts through every video: “Video 3/12”.</p><div class="pl"><b id="plc">Video 1/12</b><div class="track"><div class="fill" id="plf" style="width:8%"></div></div></div></div>
-    <div class="f"><h3>Built to keep going</h3><p>Failed pieces are retried up to 10 times and downloaded in 4 parts at once.</p><div class="par"><i></i><i></i><i></i><i></i></div></div>
+    <div class="f"><h3>Built to keep going</h3><p>If the connection hiccups, it retries by itself and fetches several parts at once to finish faster.</p><div class="par"><i></i><i></i><i></i><i></i></div></div>
     <div class="f"><h3>Your folder</h3><p>Files land in Downloads by default. Pick any other folder with Browse.</p></div>
     <div class="f w4"><h3>Errors you can read</h3><p>When something goes wrong, you get a plain sentence instead of a stack trace. Tap a few:</p>
       <div class="chips" id="chips"></div><div class="errbox" id="err">Tap an error above to see what Pirate2000 tells you.</div></div>
@@ -242,13 +246,19 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
   </div>
 </div></section>
 
+<section id="platforms"><div class="wrap plat">
+  <div><h2>Not just YouTube.</h2><p class="intro">Paste a link from any of these places and Pirate2000 does the rest.</p></div>
+  <div><ul id="plat"><li>YouTube</li><li>TikTok</li><li>Instagram</li><li>Facebook</li><li>X (Twitter)</li><li>Vimeo</li><li>Twitch</li><li>Reddit</li><li>Dailymotion</li><li>SoundCloud</li><li>Bandcamp</li><li>Bilibili</li></ul>
+  <p class="more">…and many, many more. Some content, such as private or members-only videos, can’t be downloaded.</p></div>
+</div></section>
+
 <section id="screens"><div class="wrap">
   <h2>See it in action</h2>
   <div class="tabs" id="tabs"><button class="on" data-t="0">Main window</button><button data-t="1">Downloading</button><button data-t="2">Done</button></div>
   <!-- Put your screenshots into the "screenshots" folder: main.png, downloading.png, done.png -->
-  <div class="shot on"><div class="win"><div class="bar"><span>Pirate2000 0.8</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/main.png)</div><img src="screenshots/main.png" alt="Pirate2000 main window" onerror="this.remove()"></div></div><p class="cap">Paste a link, pick a format, press Download.</p></div>
-  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.8</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/downloading.png)</div><img src="screenshots/downloading.png" alt="Download in progress" onerror="this.remove()"></div></div><p class="cap">Live progress with speed in MB/s.</p></div>
-  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.8</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/done.png)</div><img src="screenshots/done.png" alt="Download finished" onerror="this.remove()"></div></div><p class="cap">Done – and it tells you exactly where the file is.</p></div>
+  <div class="shot on"><div class="win"><div class="bar"><span>Pirate2000 0.7</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/main.png)</div><img src="screenshots/main.png" alt="Pirate2000 main window" onerror="this.remove()"></div></div><p class="cap">Paste a link, pick a format, press Download.</p></div>
+  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.7</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/downloading.png)</div><img src="screenshots/downloading.png" alt="Download in progress" onerror="this.remove()"></div></div><p class="cap">Live progress with speed in MB/s.</p></div>
+  <div class="shot"><div class="win"><div class="bar"><span>Pirate2000 0.7</span></div><div class="body"><div class="ph">Screenshot goes here<br>(screenshots/done.png)</div><img src="screenshots/done.png" alt="Download finished" onerror="this.remove()"></div></div><p class="cap">Done – and it tells you exactly where the file is.</p></div>
 </div></section>
 
 <section><div class="wrap">
@@ -268,6 +278,17 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
     <details><summary>Where do my files go?</summary><p>Into your Downloads folder, unless you choose another one with Browse… in the app.</p></details>
     <details><summary>A download failed. What now?</summary><p>Read the message under the progress bar – it says what happened in plain words. Technical details are saved in a log file called Pirate2000_bugs in your Downloads folder.</p></details>
     <details><summary>Is anything I download my responsibility?</summary><p>Yes. Only download content you have the right to save.</p></details>
+    <details class="adv"><summary>Advanced information</summary>
+      <ul>
+        <li><b>Download engine:</b> yt-dlp, an open-source project.</li>
+        <li><b>Media processing:</b> ffmpeg, bundled inside the EXE.</li>
+        <li><b>Speed and reliability:</b> up to 4 parts are downloaded at once, and a failed part is retried up to 10 times.</li>
+        <li><b>Formats:</b> MP4 compatible (H.264 + AAC), MP4 max quality (highest available resolution, may use VP9 or AV1) and MP3 audio at 320 kbps.</li>
+        <li><b>Error log:</b> technical details are saved to Pirate2000_bugs in your Downloads folder.</li>
+        <li><b>Built with:</b> Python.</li>
+      </ul>
+      <a class="gh" id="gh" href="#">View the project on GitHub →</a>
+    </details>
   </div>
 </div></section>
 
@@ -275,19 +296,23 @@ body::before{animation:drift 20s ease-in-out infinite alternate}
   <div class="belt"><div class="rail" id="rail"></div></div>
   <div class="wrap">
     <h2>Ready to set sail?</h2>
-    <a class="btn big" id="dl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-6-5l6 6 6-6M5 21h14"/></svg>Download Pirate2000 v0.8</a>
+    <a class="btn big" id="dl" href="#download"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12m-6-5l6 6 6-6M5 21h14"/></svg>Download Pirate2000 v0.7</a>
     <div class="reqs"><span>Windows</span><span>Single EXE</span><span>No account</span></div>
   </div>
 </div>
 
-<footer><div class="wrap"><p>Pirate2000 · powered by yt-dlp and ffmpeg</p><p>Download only content you have the right to save.</p></div></footer>
+<footer><div class="wrap"><p>Pirate2000 · video and music downloader for Windows</p><p>Download only content you have the right to save.</p></div></footer>
 
 <script>
 // Set this once the GitHub release exists (direct link to the EXE asset).
 const DOWNLOAD_URL = "https://github.com/bajttechnology/pirate2000/releases/download/v0.8/Pirate2000.exe";
+// Link to your GitHub repository with the app source code (shown under "Advanced information").
+const GITHUB_URL = "https://github.com/bajttechnology/pirate2000";
 
 const $ = id => document.getElementById(id);
 if (DOWNLOAD_URL) { const d = $('dl'); d.href = DOWNLOAD_URL; d.setAttribute('download', ''); document.querySelectorAll('.dl-link').forEach(a => { a.href = DOWNLOAD_URL; a.setAttribute('download', ''); }); }
+
+if (GITHUB_URL) { const g = $('gh'); g.href = GITHUB_URL; g.target = '_blank'; g.rel = 'noopener'; }
 
 // Your logo file, placed next to index.html (PNG or SVG). Falls back to a built-in icon if missing.
 const ICON = "icon.png";
@@ -398,7 +423,7 @@ addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
 if ('IntersectionObserver' in window) {
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -40px 0px' });
-  document.querySelectorAll('.f,.st,section h2,.intro,.tabs,details,.final h2,.reqs').forEach(el => {
+  document.querySelectorAll('.f,.st,section h2,.intro,.tabs,details,.final h2,.reqs,.plat ul').forEach(el => {
     el.classList.add('rv'); el.style.transitionDelay = Math.min([...el.parentNode.children].indexOf(el), 5) * 70 + 'ms'; io.observe(el);
   });
 }
@@ -406,8 +431,7 @@ document.querySelectorAll('.f').forEach(f => f.addEventListener('pointermove', e
   const r = f.getBoundingClientRect(); f.style.setProperty('--mx', (e.clientX - r.left) + 'px'); f.style.setProperty('--my', (e.clientY - r.top) + 'px');
 }));
 
-const files = [['holiday-clip','mp4'],['road-trip-mix','mp3'],['lecture_01','mp4'],['podcast-ep42','mp3'],['concert-live','mp4'],['study-beats','mp3'],['summer-vlog','mp4'],['tutorial_07','mp4']];
-const set = files.map(([n, x]) => '<span class="fc ' + x + '">' + n + '.' + x + '</span>').join('');
+const set = [...document.querySelectorAll('#plat li')].map(li => '<span class="fc">' + li.textContent + '</span>').join('');
 $('rail').innerHTML = set + set;
 
 let pn = 1;
