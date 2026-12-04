@@ -1,0 +1,51 @@
+name: Build macOS (Apple Silicon)
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller pywebview "yt-dlp[default]" imageio-ffmpeg pillow
+          brew install quickjs
+
+      - name: Prepare ffmpeg, qjs and icon
+        run: |
+          mkdir -p bin
+          cp "$(python -c 'import imageio_ffmpeg; print(imageio_ffmpeg.get_ffmpeg_exe())')" bin/ffmpeg
+          cp "$(command -v qjs)" bin/qjs
+          chmod +x bin/ffmpeg bin/qjs
+          python - <<'PY'
+          from PIL import Image
+          ico = Image.open("ikona2000.ico")
+          best = ico.ico.getimage(max(ico.ico.sizes()))
+          best.convert("RGBA").resize((1024, 1024), Image.LANCZOS).save("ikona2000.icns")
+          PY
+
+      - name: Build .app
+        run: |
+          pyinstaller --noconfirm --windowed --name Pirate2000 \
+            --icon ikona2000.icns \
+            --add-data "pirate icon.svg:." \
+            --add-binary "bin/ffmpeg:." \
+            --add-binary "bin/qjs:." \
+            --collect-submodules yt_dlp \
+            --collect-all yt_dlp_ejs \
+            pirate2000.py
+          codesign --force --deep --sign - dist/Pirate2000.app
+          ditto -c -k --keepParent dist/Pirate2000.app Pirate2000-macOS.zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Pirate2000-macOS
+          path: Pirate2000-macOS.zip
